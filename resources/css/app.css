@@ -1,0 +1,434 @@
+/* Reset básico */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   Banner superior
+   ========================================================================== */
+.top-banner {
+    background-color: #5cb87a;
+    color: #fff;
+    padding: 12px 20px;
+}
+
+.top-banner__content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+.top-banner__text strong {
+    font-weight: 700;
+}
+
+.top-banner__text em {
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.top-banner__btn {
+    background-color: transparent;
+    border: 1.5px solid #fff;
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+    cursor: pointer;
+}
+
+.top-banner__btn:hover {
+    background-color: #fff;
+    color: #5cb87a;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+.navbar {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 16px 20px;
+}
+
+.navbar__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.navbar__logo-icon {
+    color: #5cb87a;
+    font-family: monospace;
+    font-size: 20px;
+}
+
+.navbar__menu {
+    display: flex;
+    gap: 28px;
+    flex: 1;
+    justify-content: center;
+}
+
+.navbar__link {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.navbar__link:hover {
+    color: #5cb87a;
+}
+
+.navbar__link.is-active {
+    border-bottom-color: #5cb87a;
+    color: #5cb87a;
+}
+
+.navbar__search-icon {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.navbar__toggle {
+    display: none;
+    background: none;
+    border: none;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.navbar__toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #fff;
+}
+
+/* ==========================================================================
+   Sección de búsqueda
+   ========================================================================== */
+.search-section {
+    max-width: 1200px;
+    margin: 40px auto 24px;
+    padding: 0 20px;
+}
+
+.search-form {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.search-form__input {
+    flex: 1;
+    border: none;
+    padding: 12px 16px;
+    font-size: 15px;
+    outline: none;
+    color: #333;
+    min-width: 0;
+}
+
+.search-form__input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+.search-form__select {
+    border: none;
+    border-left: 1px solid #e0e0e0;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    background-color: #fff;
+    cursor: pointer;
+    outline: none;
+}
+
+.search-form__btn {
+    background-color: #5cb87a;
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-form__btn:hover {
+    background-color: #4ca768;
+}
+
+.search-section__caption {
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+    font-size: 14px;
+}
+
+.search-section__caption em {
+    color: #555;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   Grid de artículos
+   ========================================================================== */
+.articles {
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+}
+
+.articles__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.articles__empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #888;
+    font-size: 16px;
+}
+
+/* Tarjeta de artículo */
+.card {
+    background-color: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card__image-wrapper {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: #eee;
+}
+
+.card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.card:hover .card__image {
+    transform: scale(1.04);
+}
+
+.card__body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.card__tag {
+    background-color: #5cb87a;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.card__title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #222;
+    line-height: 1.3;
+}
+
+.card__excerpt {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.55;
+}
+
+.card__quote {
+    color: #5cb87a;
+    font-size: 18px;
+    font-weight: 700;
+    margin-right: 2px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+    background-color: #1a1a1a;
+    color: #aaa;
+    padding: 30px 20px;
+    margin-top: 40px;
+}
+
+.footer__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 13px;
+}
+
+.footer__small {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #777;
+}
+
+/* ==========================================================================
+   Responsive - Tablets
+   ========================================================================== */
+@media (max-width: 992px) {
+    .articles__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar__menu {
+        gap: 18px;
+    }
+
+    .navbar__link {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================================================
+   Responsive - Celulares
+   ========================================================================== */
+@media (max-width: 700px) {
+    .top-banner__content {
+        font-size: 13px;
+        gap: 12px;
+    }
+
+    .navbar__container {
+        flex-wrap: wrap;
+    }
+
+    .navbar__toggle {
+        display: flex;
+    }
+
+    .navbar__search-icon {
+        order: 2;
+    }
+
+    .navbar__menu {
+        order: 3;
+        flex-basis: 100%;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 12px;
+        display: none;
+    }
+
+    .navbar__menu.is-open {
+        display: flex;
+    }
+
+    .navbar__link {
+        padding: 12px 0;
+        border-bottom: 1px solid #2a2a2a;
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar__link.is-active {
+        border-bottom-color: #5cb87a;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form__select {
+        border-left: none;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .articles__grid {
+        grid-template-columns: 1fr;
+    }
+}
